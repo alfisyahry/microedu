@@ -33,35 +33,41 @@ Many Laravel examples are monoliths. MicroEdu explores how Laravel can be used w
 
 Caption: MicroEdu splits the education domain into one gateway and five domain services. Each domain service owns its own database.
 
-## Screenshot preview
-
-![API Gateway flow](docs/screenshots/api-gateway-flow.svg)
-
-Caption: Gateway request routing and correlation ID forwarding.
-
-![Swagger placeholder](docs/screenshots/swagger-auth-service-placeholder.png)
-
-Caption: Placeholder for the Auth Service OpenAPI page after the project is run locally.
-
-![Postman placeholder](docs/screenshots/postman-flow-placeholder.png)
-
-Caption: Placeholder for the Postman collection flow.
-
-![Docker placeholder](docs/screenshots/docker-containers-placeholder.png)
-
-Caption: Placeholder for Docker containers running locally.
-
-![Queue placeholder](docs/screenshots/queue-monitoring-placeholder.png)
-
-Caption: Placeholder for queue or event monitoring output.
-
+## Screenshot preview
+
+The screenshots below are intentionally backend-focused. The SVG files are architecture diagrams, while the PNG files are clearly labeled placeholders that show exactly what should be captured after the local stack is running.
+
+![Architecture overview](docs/screenshots/architecture-overview.svg)
+
+Caption: System map showing the API client, API Gateway, six service boundaries, database ownership, and Redis-backed event flow.
+
+![API Gateway flow](docs/screenshots/api-gateway-flow.svg)
+
+Caption: Gateway routing flow for public requests, including rate limiting, correlation ID forwarding, internal service token forwarding, and response aggregation.
+
+![Swagger placeholder](docs/screenshots/swagger-auth-service-placeholder.png)
+
+Caption: Placeholder for the Auth Service OpenAPI or Swagger UI page. Replace it with a real screenshot after loading `auth-service/docs/openapi.yaml`.
+
+![Postman placeholder](docs/screenshots/postman-flow-placeholder.png)
+
+Caption: Placeholder for the Postman request flow. Replace it after importing `docs/postman/microedu.postman_collection.json` and running the health, auth, course, enrollment, payment, and notification requests.
+
+![Docker placeholder](docs/screenshots/docker-containers-placeholder.png)
+
+Caption: Placeholder for `docker compose ps`, showing the six Laravel services, five MySQL containers, Redis, phpMyAdmin, and the notification worker.
+
+![Queue placeholder](docs/screenshots/queue-monitoring-placeholder.png)
+
+Caption: Placeholder for queue processing output or Horizon-style monitoring after a simulated payment event is consumed by Notification Service.
+
 ![Health placeholder](docs/screenshots/health-check-placeholder.png)
 
-Caption: Placeholder for service health check responses.
+Caption: Placeholder for `make health`, showing all service health endpoints returning `status: ok` with correlation IDs.
 
 ![Example API response placeholder](docs/screenshots/example-api-response-placeholder.png)
 
-Caption: Placeholder for an example JSON API response captured from Postman or curl.
+Caption: Placeholder for a captured JSON API response with `data`, `message`, and `correlation_id` fields.
 
 ## Microservices list
 
@@ -121,25 +127,60 @@ microedu/
 9. Enrollment Service updates progress or certificate state.
 10. User receives notification log.
 
-## API Gateway explanation
+## API Gateway explanation
+
+The API Gateway is the public entry point. It forwards requests to internal services, applies rate limiting, forwards `X-Correlation-ID`, provides a gateway health endpoint, and includes examples for simple response aggregation.
+
+Gateway responsibilities are intentionally limited. It should not own domain tables, duplicate business logic, or bypass service APIs. Its job is to receive public requests, normalize cross-cutting concerns, and forward traffic to the correct owner service.
+
+Example gateway routes:
+
+| Gateway route | Target service | Learning purpose |
+|---|---|---|
+| `GET /api/v1/courses` | Course Service | Public catalog routing |
+| `POST /api/v1/auth/login` | Auth Service | Authentication routing |
+| `POST /api/v1/enrollments` | Enrollment Service | Domain command routing |
+| `POST /api/v1/payments/simulate` | Payment Service | Command routing with event side effects |
 
-The API Gateway is the public entry point. It forwards requests to internal services, applies rate limiting, forwards `X-Correlation-ID`, provides a gateway health endpoint, and includes examples for simple response aggregation.
+## Service-to-service communication
+
+Services use internal HTTP clients for request-response checks, such as validating a user or course before enrollment. Internal calls include `X-Correlation-ID` and an internal service token from environment configuration.
+
+Example synchronous calls:
+
+- Enrollment Service calls Auth Service to validate the learner.
+- Enrollment Service calls Course Service to validate the course.
+- API Gateway forwards public requests to the correct internal service.
+
+Each internal call should preserve the incoming `X-Correlation-ID` so the request can be traced through logs across service boundaries.
 
-## Service-to-service communication
-
-Services use internal HTTP clients for request-response checks, such as validating a user or course before enrollment. Internal calls include `X-Correlation-ID` and an internal service token from environment configuration.
-
-## Event-driven communication
-
-Payment simulation publishes a payment event. Notification Service consumes the event and records a notification log. This illustrates how background processing can reduce coupling between services.
+## Event-driven communication
+
+Payment simulation publishes a payment event. Notification Service consumes the event and records a notification log. This illustrates how background processing can reduce coupling between services.
+
+Example asynchronous flow:
+
+1. Payment Service stores a simulated successful transaction.
+2. Payment Service publishes a `PaymentCompleted` event to the queue.
+3. Notification Service consumes the event.
+4. Notification Service records a simulated email or push notification log.
+5. Enrollment Service can later react to payment state without owning payment tables.
 
 ## Database-per-service pattern
 
 Each domain service owns its database. Other services must not read another service database directly. Data sharing happens through APIs or events.
 
-## Observability and correlation ID
-
-Every request receives a correlation ID. If `X-Correlation-ID` is present, services keep it. If missing, middleware generates one. The ID is included in logs and responses and is forwarded across internal calls.
+## Observability and correlation ID
+
+Every request receives a correlation ID. If `X-Correlation-ID` is present, services keep it. If missing, middleware generates one. The ID is included in logs and responses and is forwarded across internal calls.
+
+Recommended local debugging pattern:
+
+```bash
+curl -H "X-Correlation-ID: req_demo_microedu" http://localhost:8000/api/v1/courses
+```
+
+Then search service logs for `req_demo_microedu`.
 
 ## Security model
 

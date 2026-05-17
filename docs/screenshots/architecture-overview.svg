@@ -1,1 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680"><rect width="1200" height="680" fill="#f8fafc"/><text x="60" y="70" font-family="Arial" font-size="34" font-weight="700" fill="#111827">MicroEdu Architecture Overview</text><rect x="60" y="130" width="220" height="80" rx="8" fill="#2563eb"/><text x="95" y="178" font-family="Arial" font-size="20" fill="#ffffff">API Client</text><rect x="420" y="120" width="260" height="100" rx="8" fill="#0f766e"/><text x="475" y="178" font-family="Arial" font-size="20" fill="#ffffff">API Gateway</text><rect x="820" y="80" width="270" height="58" rx="8" fill="#e0f2fe" stroke="#0369a1"/><text x="850" y="116" font-family="Arial" font-size="17">Auth Service : 8001</text><rect x="820" y="160" width="270" height="58" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="850" y="196" font-family="Arial" font-size="17">Course Service : 8002</text><rect x="820" y="240" width="270" height="58" rx="8" fill="#fef3c7" stroke="#b45309"/><text x="850" y="276" font-family="Arial" font-size="17">Enrollment Service : 8003</text><rect x="820" y="320" width="270" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c"/><text x="850" y="356" font-family="Arial" font-size="17">Payment Service : 8004</text><rect x="820" y="400" width="270" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9"/><text x="850" y="436" font-family="Arial" font-size="17">Notification Service : 8005</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-label="MicroEdu architecture overview">
+  <rect width="1600" height="980" fill="#f8fafc"/>
+  <text x="70" y="80" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#0f172a">MicroEdu Architecture Overview</text>
+  <text x="70" y="122" font-family="Arial, sans-serif" font-size="22" fill="#475569">Backend-only Laravel microservices learning platform with database-per-service ownership</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L11,4 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { stroke-width: 2; rx: 12; }
+      .title { font-family: Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .small { font-family: Arial, sans-serif; font-size: 16px; fill: #334155; }
+      .tiny { font-family: Arial, sans-serif; font-size: 14px; fill: #475569; }
+      .db { fill: #eef2ff; stroke: #4f46e5; }
+      .svc { fill: #ffffff; stroke: #cbd5e1; }
+    </style>
+  </defs>
+
+  <rect x="70" y="190" width="230" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="112" y="238" class="title">API Client</text>
+  <text x="98" y="270" class="small">Postman, curl, mobile,</text>
+  <text x="98" y="294" class="small">or another backend</text>
+
+  <rect x="440" y="170" width="300" height="160" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="500" y="220" class="title">API Gateway</text>
+  <text x="482" y="254" class="small">Port 8000</text>
+  <text x="482" y="282" class="small">Routing, rate limiting</text>
+  <text x="482" y="310" class="small">Correlation ID forwarding</text>
+
+  <line x1="300" y1="250" x2="440" y2="250" stroke="#334155" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="318" y="232" class="tiny">public REST API</text>
+
+  <g>
+    <rect x="910" y="100" width="300" height="110" class="box svc"/>
+    <text x="940" y="138" class="title">Auth Service</text>
+    <text x="940" y="166" class="small">Port 8001</text>
+    <text x="940" y="192" class="small">Users, roles, tokens</text>
+    <rect x="1260" y="112" width="230" height="86" rx="12" class="db"/>
+    <text x="1294" y="150" class="small">microedu_auth</text>
+    <text x="1294" y="178" class="tiny">users, roles, tokens</text>
+
+    <rect x="910" y="240" width="300" height="110" class="box svc"/>
+    <text x="940" y="278" class="title">Course Service</text>
+    <text x="940" y="306" class="small">Port 8002</text>
+    <text x="940" y="332" class="small">Catalog and learning content</text>
+    <rect x="1260" y="252" width="230" height="86" rx="12" class="db"/>
+    <text x="1294" y="290" class="small">microedu_courses</text>
+    <text x="1294" y="318" class="tiny">courses, lessons, quizzes</text>
+
+    <rect x="910" y="380" width="300" height="110" class="box svc"/>
+    <text x="940" y="418" class="title">Enrollment Service</text>
+    <text x="940" y="446" class="small">Port 8003</text>
+    <text x="940" y="472" class="small">Progress and certificates</text>
+    <rect x="1260" y="392" width="230" height="86" rx="12" class="db"/>
+    <text x="1284" y="430" class="small">microedu_enrollments</text>
+    <text x="1294" y="458" class="tiny">progress, certificates</text>
+
+    <rect x="910" y="520" width="300" height="110" class="box svc"/>
+    <text x="940" y="558" class="title">Payment Service</text>
+    <text x="940" y="586" class="small">Port 8004</text>
+    <text x="940" y="612" class="small">Simulated payments</text>
+    <rect x="1260" y="532" width="230" height="86" rx="12" class="db"/>
+    <text x="1290" y="570" class="small">microedu_payments</text>
+    <text x="1294" y="598" class="tiny">invoices, transactions</text>
+
+    <rect x="910" y="660" width="300" height="110" class="box svc"/>
+    <text x="940" y="698" class="title">Notification Service</text>
+    <text x="940" y="726" class="small">Port 8005</text>
+    <text x="940" y="752" class="small">Simulated email and push</text>
+    <rect x="1260" y="672" width="230" height="86" rx="12" class="db"/>
+    <text x="1282" y="710" class="small">microedu_notifications</text>
+    <text x="1294" y="738" class="tiny">notifications, logs</text>
+  </g>
+
+  <g stroke="#334155" stroke-width="3" marker-end="url(#arrow)">
+    <line x1="740" y1="245" x2="910" y2="155"/>
+    <line x1="740" y1="250" x2="910" y2="295"/>
+    <line x1="740" y1="262" x2="910" y2="435"/>
+    <line x1="740" y1="274" x2="910" y2="575"/>
+    <line x1="740" y1="286" x2="910" y2="715"/>
+    <line x1="1210" y1="155" x2="1260" y2="155"/>
+    <line x1="1210" y1="295" x2="1260" y2="295"/>
+    <line x1="1210" y1="435" x2="1260" y2="435"/>
+    <line x1="1210" y1="575" x2="1260" y2="575"/>
+    <line x1="1210" y1="715" x2="1260" y2="715"/>
+  </g>
+
+  <rect x="440" y="660" width="300" height="110" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+  <text x="492" y="704" class="title">Redis Queue</text>
+  <text x="480" y="736" class="small">PaymentCompleted event</text>
+  <text x="480" y="762" class="small">Notification worker consumes</text>
+
+  <path d="M910 575 C820 600, 770 650, 740 700" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M740 720 C790 750, 840 750, 910 715" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="70" y="830" width="1420" height="80" rx="12" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="100" y="865" class="small">Trace rule: every public request receives or preserves X-Correlation-ID, and internal clients forward it across service boundaries.</text>
+  <text x="100" y="892" class="small">Data rule: each service owns its database; other services communicate through APIs or events.</text>
+</svg>
