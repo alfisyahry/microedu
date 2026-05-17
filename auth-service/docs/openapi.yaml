@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Auth Service API
+  version: 0.1.0
+  description: REST API contract for the Auth Service in MicroEdu.
+servers:
+  - url: http://localhost:8001
+paths:
+  /api/v1/register:
+    post:
+      summary: POST /api/v1/register
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/login:
+    post:
+      summary: POST /api/v1/login
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/me:
+    get:
+      summary: GET /api/v1/me
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/logout:
+    post:
+      summary: POST /api/v1/logout
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/users/{id}:
+    get:
+      summary: GET /api/v1/users/{id}
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /health:
+    get:
+      summary: GET /health
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        message: {type: string, example: Validation failed.}
+        errors: {type: object}
+        correlation_id: {type: string, example: req_xxxxx}
+    HealthResponse:
+      type: object
+      properties:
+        service: {type: string, example: auth-service}
+        status: {type: string, example: ok}
+        timestamp: {type: string, example: 2026-01-01T00:00:00Z}
+        version: {type: string, example: v1}

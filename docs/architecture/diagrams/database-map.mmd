@@ -1,0 +1,6 @@
+flowchart LR
+    Auth[Auth Service] --> AuthDb[(microedu_auth)]
+    Course[Course Service] --> CourseDb[(microedu_courses)]
+    Enrollment[Enrollment Service] --> EnrollmentDb[(microedu_enrollments)]
+    Payment[Payment Service] --> PaymentDb[(microedu_payments)]
+    Notification[Notification Service] --> NotificationDb[(microedu_notifications)]

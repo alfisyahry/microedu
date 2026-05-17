@@ -1,0 +1,13 @@
+flowchart TD
+    Gateway[API Gateway] --> Auth[Auth Service]
+    Gateway --> Course[Course Service]
+    Gateway --> Enrollment[Enrollment Service]
+    Gateway --> Payment[Payment Service]
+    Gateway --> Notification[Notification Service]
+    Auth --> AuthDb[(microedu_auth)]
+    Course --> CourseDb[(microedu_courses)]
+    Enrollment --> EnrollmentDb[(microedu_enrollments)]
+    Payment --> PaymentDb[(microedu_payments)]
+    Notification --> NotificationDb[(microedu_notifications)]
+    Payment --> Redis[(Redis Queue)]
+    Redis --> Notification
