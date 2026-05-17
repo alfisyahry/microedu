@@ -1,0 +1,58 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# PHP / Laravel
+vendor/
+composer.phar
+public/storage
+storage/*.key
+storage/logs/*.log
+bootstrap/cache/*.php
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Build and cache
+coverage/
+.cache/
+.phpunit.cache/
+
+# Local databases and dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql
+
+# Credentials and private keys
+*.pem
+*.key
+id_rsa
+id_ed25519

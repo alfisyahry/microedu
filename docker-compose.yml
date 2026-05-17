@@ -1,0 +1,83 @@
+services:
+  api-gateway:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./api-gateway:/app"]
+    command: php -S 0.0.0.0:8000 -t public
+    ports: ["8000:8000"]
+    depends_on: [auth-service, course-service, enrollment-service, payment-service, notification-service, redis]
+  auth-service:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./auth-service:/app"]
+    command: php -S 0.0.0.0:8001 -t public
+    ports: ["8001:8001"]
+    depends_on: [mysql-auth, redis]
+  course-service:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./course-service:/app"]
+    command: php -S 0.0.0.0:8002 -t public
+    ports: ["8002:8002"]
+    depends_on: [mysql-course, redis]
+  enrollment-service:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./enrollment-service:/app"]
+    command: php -S 0.0.0.0:8003 -t public
+    ports: ["8003:8003"]
+    depends_on: [mysql-enrollment, auth-service, course-service, payment-service, redis]
+  payment-service:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./payment-service:/app"]
+    command: php -S 0.0.0.0:8004 -t public
+    ports: ["8004:8004"]
+    depends_on: [mysql-payment, redis]
+  notification-service:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./notification-service:/app"]
+    command: php -S 0.0.0.0:8005 -t public
+    ports: ["8005:8005"]
+    depends_on: [mysql-notification, redis]
+  mysql-auth:
+    image: mysql:8.0
+    environment: {MYSQL_DATABASE: microedu_auth, MYSQL_USER: user, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: CHANGE_ME_ROOT_PASSWORD}
+    volumes: [mysql-auth-data:/var/lib/mysql]
+  mysql-course:
+    image: mysql:8.0
+    environment: {MYSQL_DATABASE: microedu_courses, MYSQL_USER: user, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: CHANGE_ME_ROOT_PASSWORD}
+    volumes: [mysql-course-data:/var/lib/mysql]
+  mysql-enrollment:
+    image: mysql:8.0
+    environment: {MYSQL_DATABASE: microedu_enrollments, MYSQL_USER: user, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: CHANGE_ME_ROOT_PASSWORD}
+    volumes: [mysql-enrollment-data:/var/lib/mysql]
+  mysql-payment:
+    image: mysql:8.0
+    environment: {MYSQL_DATABASE: microedu_payments, MYSQL_USER: user, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: CHANGE_ME_ROOT_PASSWORD}
+    volumes: [mysql-payment-data:/var/lib/mysql]
+  mysql-notification:
+    image: mysql:8.0
+    environment: {MYSQL_DATABASE: microedu_notifications, MYSQL_USER: user, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: CHANGE_ME_ROOT_PASSWORD}
+    volumes: [mysql-notification-data:/var/lib/mysql]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports: ["8080:80"]
+    environment: {PMA_ARBITRARY: 1}
+    depends_on: [mysql-auth, mysql-course, mysql-enrollment, mysql-payment, mysql-notification]
+  notification-worker:
+    image: php:8.3-cli
+    working_dir: /app
+    volumes: ["./notification-service:/app"]
+    command: php artisan queue:work --tries=3
+    depends_on: [notification-service, redis]
+volumes:
+  mysql-auth-data:
+  mysql-course-data:
+  mysql-enrollment-data:
+  mysql-payment-data:
+  mysql-notification-data:

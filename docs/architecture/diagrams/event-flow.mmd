@@ -1,0 +1,7 @@
+sequenceDiagram
+    participant Payment
+    participant Redis
+    participant Notification
+    Payment->>Redis: PaymentCompleted event
+    Redis->>Notification: Queue job
+    Notification->>Notification: Store notification log

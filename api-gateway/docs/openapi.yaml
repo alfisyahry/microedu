@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: API Gateway API
+  version: 0.1.0
+  description: REST API contract for the API Gateway in MicroEdu.
+servers:
+  - url: http://localhost:8000
+paths:
+  /gateway/health:
+    get:
+      summary: GET /gateway/health
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/courses:
+    get:
+      summary: GET /api/v1/courses
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/auth/login:
+    post:
+      summary: POST /api/v1/auth/login
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/enrollments:
+    post:
+      summary: POST /api/v1/enrollments
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/payments/simulate:
+    post:
+      summary: POST /api/v1/payments/simulate
+      responses:
+        '200':
+          description: Successful response
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        message: {type: string, example: Validation failed.}
+        errors: {type: object}
+        correlation_id: {type: string, example: req_xxxxx}
+    HealthResponse:
+      type: object
+      properties:
+        service: {type: string, example: api-gateway}
+        status: {type: string, example: ok}
+        timestamp: {type: string, example: 2026-01-01T00:00:00Z}
+        version: {type: string, example: v1}
